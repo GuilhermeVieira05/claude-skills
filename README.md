@@ -118,6 +118,7 @@ Se preferir criar manualmente, copie o template de skill disponível em `skill-c
 | Skill                                              | Descrição                                      |
 |----------------------------------------------------|------------------------------------------------|
 | [`skill-creator`](.claude/skills/skill-creator.md) | Cria novas skills seguindo o padrão do projeto |
+| [`design-moderno-3d`](.claude/skills/design-moderno-3d/SKILL.md) | Sites, portfólios e landing pages em tema escuro com 3D (Three.js), vidro e gradientes |
 
 ---
 
