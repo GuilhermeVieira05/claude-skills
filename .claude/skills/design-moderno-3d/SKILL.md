@@ -15,10 +15,11 @@ Objetivo: página limpa, moderna e que chama atenção, sem cara de template nem
 2. Não publique sem olhar renderizado (1440 e 390 no mínimo). Diga o que foi e o que não foi conferido.
 
 ## Direção visual (o que funcionou)
-- Fundo quase preto (#07070C), brilhos desfocados de roxo e ciano atrás do herói, texto #F4F4F8, apoio #A0A0B8.
-- Um acento só: gradiente roxo (#7C5CFF) para ciano (#22D3EE). Rosa só em detalhes dos objetos 3D.
+- Fundo quase preto e texto quase branco, os dois com leve viés do matiz do acento (nunca `#000` nem `#FFF` puros). Texto de apoio um degrau abaixo do principal. Brilhos desfocados nas cores do acento atrás do herói.
+- **A paleta não é fixa.** Escolha o acento a partir do assunto e da marca do projeto (logo, produto, referências do usuário). Sem nada disso, proponha 2 ou 3 opções e deixe o usuário escolher antes de construir. Um acento só, em gradiente suave entre dois tons vizinhos da mesma família, e uma cor de apoio usada apenas em detalhes dos objetos 3D.
+- Defina a paleta como tokens (`--bg`, `--text`, `--text-muted`, `--accent`, `--accent-2`, `--glass-rgb`, este último um tom um pouco mais claro que o fundo, escrito como `R, G, B`) e use só eles no CSS e na cena 3D, para trocar tudo num lugar. Confira o contraste com o acento escolhido: 4,5:1 no texto, 3:1 em componentes.
 - Fonte única geométrica (Manrope) por Google Fonts. Título `clamp(40px,5.6vw,80px)`, letter-spacing -.045em, parte do título em gradiente.
-- Vidro: `background:rgba(20,20,36,.62); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,.12); border-radius:20px`.
+- Vidro: `background:rgba(var(--glass-rgb),.62); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,.12); border-radius:20px`.
 - Navegação flutuante em pílula de vidro. Botão principal em gradiente com brilho; secundário em vidro.
 - Menos é mais: sem bordas grossas, sem blocos de estatística decorativos, uma seção = uma ideia, no máximo 6 seções na home.
 - CTA repetido: menu, herói, cada serviço, bloco final e barra fixa de WhatsApp no celular.
@@ -30,7 +31,7 @@ Cada imagem 3D representa o conteúdo ao lado. Exemplos: janela de navegador par
 
 ## Pipeline de render
 1. `npm i three` numa pasta de trabalho; servir com `python3 -m http.server`.
-2. Página com importmap para `three` e `three/addons/`. `WebGLRenderer({alpha:true,preserveDrawingBuffer:true})`, `RoomEnvironment` como `scene.environment`, duas PointLights (roxa e ciano), `MeshPhysicalMaterial` com `clearcoat:1`, `roughness:.1`, `iridescence`. Formas: `RoundedBoxGeometry`, `TorusKnotGeometry`, `ExtrudeGeometry` (engrenagem, sacola trapezoidal), `TubeGeometry`/`CylinderGeometry` (conexões).
+2. Página com importmap para `three` e `three/addons/`. `WebGLRenderer({alpha:true,preserveDrawingBuffer:true})`, `RoomEnvironment` como `scene.environment`, duas PointLights (cor do acento e cor de apoio, lidas dos tokens), `MeshPhysicalMaterial` com `clearcoat:1`, `roughness:.1`, `iridescence`. Formas: `RoundedBoxGeometry`, `TorusKnotGeometry`, `ExtrudeGeometry` (engrenagem, sacola trapezoidal), `TubeGeometry`/`CylinderGeometry` (conexões).
 3. Playwright Python com `executable_path='/usr/bin/google-chrome'` e args `--no-sandbox --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist`; `screenshot(omit_background=True)` em 1400x1400; esperar `window.__done`.
 4. Pillow: cortar no `getbbox()` e reduzir para até 640 a 900px. Confira numa folha de contato antes de usar (uma "sacola" que parece cadeado acontece).
 5. Herói ao vivo: `esbuild --bundle --minify --format=iife` com Three.js e uma cena que gira seguindo o ponteiro, desenhando num `<canvas id="hero3d">`. Mantenha a imagem renderizada como reserva (escondida quando o canvas liga). Carregue com `<script src="assets/hero3d.js" defer>` no helmet. Use o mesmo módulo de cena para o render estático e para o ao vivo.
